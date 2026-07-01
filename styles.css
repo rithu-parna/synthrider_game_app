@@ -43,6 +43,9 @@ html, body {
     position: relative;
     width: 100%;
     height: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -81,6 +84,8 @@ html, body {
     left: 0;
     width: 100%;
     height: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
     z-index: 10;
     opacity: 0;
     visibility: hidden;
@@ -391,11 +396,15 @@ h1, h2, h3, h4 {
 .footer-info {
     position: absolute;
     bottom: 25px;
-    font-size: 12px;
-    letter-spacing: 2px;
+    left: 5%;
+    width: 90%;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1px;
     color: rgba(255, 255, 255, 0.4);
     font-weight: 500;
     text-transform: uppercase;
+    pointer-events: none;
 }
 
 /* ----------------------------------------------------
@@ -1206,6 +1215,26 @@ input[type="checkbox"]:checked + .toggle-switch::after {
     .menu-grid {
         grid-template-columns: 1fr;
     }
+
+    .settings-container,
+    .shop-container,
+    .game-over-container,
+    .tutorial-overlay-content {
+        padding: 20px 15px !important;
+        max-height: 92vh !important;
+        overflow-y: auto !important;
+    }
+    
+    #screen-menu,
+    #screen-shop,
+    #screen-settings,
+    #screen-gameover,
+    #screen-tutorial {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start !important;
+        padding: 30px 0 !important;
+    }
     
     .logo-text {
         font-size: 48px;
@@ -1230,17 +1259,138 @@ input[type="checkbox"]:checked + .toggle-switch::after {
     }
     
     .hud-bottom-left {
-        width: 180px;
-        bottom: 20px;
-        left: 20px;
+        position: absolute !important;
+        bottom: auto !important;
+        top: 72px !important;
+        left: 5% !important;
+        width: 44% !important;
+        padding: 6px 12px !important;
+        border-radius: 6px !important;
     }
     
     .hud-bottom-right {
-        bottom: 20px;
-        right: 20px;
+        position: absolute !important;
+        bottom: auto !important;
+        top: 72px !important;
+        right: 5% !important;
+        left: auto !important;
+        width: 44% !important;
+    }
+
+    .polarity-display {
+        min-width: unset !important;
+        width: 100% !important;
+        padding: 6px 12px !important;
+        border-radius: 6px !important;
+    }
+    
+    .polarity-badge {
+        font-size: 13px !important;
+        padding: 2px 8px !important;
     }
     
     .shop-grid {
         grid-template-columns: 1fr;
     }
+
+    /* Mobile Controls Overlay */
+    .mobile-controls-overlay {
+        display: flex !important;
+        position: absolute;
+        bottom: 30px;
+        left: 5%;
+        right: 5%;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+        z-index: 100;
+    }
+    
+    .mobile-control-btn {
+        pointer-events: auto;
+        background: rgba(14, 11, 30, 0.85);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        color: var(--white);
+        font-family: var(--font-header);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        transition: all 0.15s ease;
+    }
+    
+    .mobile-control-btn:active {
+        transform: scale(0.9);
+    }
+    
+    .mobile-control-btn.left-btn,
+    .mobile-control-btn.right-btn {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        font-size: 22px;
+        border-color: var(--cyan);
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+    }
+    
+    .mobile-control-btn.left-btn:active,
+    .mobile-control-btn.right-btn:active {
+        background: rgba(0, 240, 255, 0.2);
+        box-shadow: 0 0 20px var(--cyan);
+    }
+    
+    .mobile-control-btn.phase-btn {
+        width: 130px;
+        height: 55px;
+        border-radius: 28px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border-color: var(--magenta);
+        box-shadow: 0 0 10px rgba(255, 0, 127, 0.15);
+    }
+    
+    .mobile-control-btn.phase-btn:active {
+        background: rgba(255, 0, 127, 0.2);
+        box-shadow: 0 0 20px var(--magenta);
+    }
 }
+
+/* ----------------------------------------------------
+   DESKTOP DEFAULT STYLING FOR MOBILE CONTROLS
+   ---------------------------------------------------- */
+.mobile-controls-overlay {
+    display: none;
+}
+
+/* ----------------------------------------------------
+   EXTRA SMALL MOBILE SCREENS OVERRIDES
+   ---------------------------------------------------- */
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 34px !important;
+    }
+    
+    .logo-subtext {
+        font-size: 10px !important;
+        letter-spacing: 5px !important;
+        text-indent: 5px !important;
+    }
+
+    .leaderboard-panel h3 {
+        font-size: 14px !important;
+    }
+
+    .leaderboard-item {
+        padding: 8px 10px !important;
+    }
+
+    .menu-actions .btn {
+        padding: 12px !important;
+        font-size: 14px !important;
+    }
+}
+
