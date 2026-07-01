@@ -214,6 +214,30 @@ class AppCoordinator {
         document.getElementById('btn-tutorial-skip').addEventListener('click', () => {
             this.switchScreen('screen-menu');
         });
+
+        // 9. Mobile Touch Controls
+        const touchLeft = document.getElementById('btn-touch-left');
+        const touchRight = document.getElementById('btn-touch-right');
+        const touchPhase = document.getElementById('btn-touch-phase');
+
+        if (touchLeft) {
+            touchLeft.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                this.game.movePlayer(-1);
+            });
+        }
+        if (touchRight) {
+            touchRight.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                this.game.movePlayer(1);
+            });
+        }
+        if (touchPhase) {
+            touchPhase.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                this.game.togglePolarity();
+            });
+        }
     }
 
     switchScreen(screenId) {
