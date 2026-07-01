@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>SYNTHRIDER</title>
+    <!-- Google Fonts for retro-futuristic styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Main Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- CRT Scanline Effect Overlay -->
+        <div class="crt-overlay"></div>
+
+        <!-- 1. MAIN MENU SCREEN -->
+        <div id="screen-menu" class="overlay-screen active">
+            <div class="menu-content">
+                <div class="logo-container">
+                    <h1 class="logo-text" data-text="SYNTHRIDER">SYNTHRIDER</h1>
+                    <div class="logo-subtext">NEON RESONANCE PULSE</div>
+                </div>
+
+                <div class="menu-grid">
+                    <div class="menu-actions">
+                        <button id="btn-start-classic" class="btn btn-primary btn-glow-cyan">
+                            <span class="btn-inner">INITIALIZE RUN</span>
+                        </button>
+                        <button id="btn-start-zen" class="btn btn-secondary btn-glow-magenta">
+                            <span class="btn-inner">ZEN FLOW MODE</span>
+                        </button>
+                        <button id="btn-tutorial" class="btn btn-secondary">
+                            <span class="btn-inner">SYSTEM CALIBRATION</span>
+                        </button>
+                        <button id="btn-open-shop" class="btn btn-secondary">
+                            <span class="btn-inner">TECH UPGRADES</span>
+                        </button>
+                        <button id="btn-open-settings" class="btn btn-secondary">
+                            <span class="btn-inner">DIAGNOSTICS</span>
+                        </button>
+                    </div>
+
+                    <div class="leaderboard-panel glass-panel">
+                        <h3>HIGH-SCORE CYCLES</h3>
+                        <div class="leaderboard-list">
+                            <div class="leaderboard-item">
+                                <span class="rank">01</span>
+                                <span class="name">CYBER_RIDER</span>
+                                <span class="score">42,500</span>
+                            </div>
+                            <div class="leaderboard-item">
+                                <span class="rank">02</span>
+                                <span class="name">RETRO_PULSE</span>
+                                <span class="score">28,900</span>
+                            </div>
+                            <div class="leaderboard-item">
+                                <span class="rank">03</span>
+                                <span class="name">NEON_WAVE</span>
+                                <span class="score">19,250</span>
+                            </div>
+                        </div>
+                        <div class="local-high-score">
+                            PERSONAL BEST: <span id="personal-best-display">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-info">PRESS SPACEBAR IN-GAME TO SHIFT POLARITY. USE A/D OR ARROWS TO STEER.</div>
+        </div>
+
+        <!-- 2. GAME HUD SCREEN -->
+        <div id="screen-hud" class="overlay-screen">
+            <div class="hud-top">
+                <div class="hud-stat-group">
+                    <div class="hud-label">NEON CORE SCORE</div>
+                    <div id="hud-score" class="hud-value neon-text-blue">000000</div>
+                </div>
+                <div class="hud-stat-group center-stat">
+                    <div class="hud-label">COMBO</div>
+                    <div id="hud-combo-container">
+                        <span id="hud-combo" class="hud-value neon-text-magenta">x1</span>
+                        <div class="combo-bar-container">
+                            <div id="hud-combo-progress" class="combo-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hud-stat-group">
+                    <div class="hud-label">NEON CREDITS</div>
+                    <div id="hud-credits" class="hud-value neon-text-orange">0</div>
+                </div>
+            </div>
+
+            <!-- Shield Indicator (Bottom Left) -->
+            <div class="hud-bottom-left">
+                <div class="hud-label">SHIELD SYNC</div>
+                <div class="shield-bar-wrapper">
+                    <div class="shield-bar-outer">
+                        <div id="hud-shield" class="shield-bar-inner"></div>
+                    </div>
+                    <div id="hud-shield-text" class="shield-text">100%</div>
+                </div>
+            </div>
+
+            <!-- Polarity & Controls Indicator (Bottom Right) -->
+            <div class="hud-bottom-right">
+                <div class="polarity-display">
+                    <div class="polarity-indicator-text">CURRENT PHASE</div>
+                    <div id="polarity-badge" class="polarity-badge cyan">CYAN</div>
+                </div>
+            </div>
+
+            <!-- Combo Level Popups -->
+            <div id="combo-alert" class="combo-alert-text"></div>
+        </div>
+
+        <!-- 3. SHOP SCREEN -->
+        <div id="screen-shop" class="overlay-screen">
+            <div class="glass-panel shop-container">
+                <div class="shop-header">
+                    <h2>CYBERNETIC MODIFICATION LAB</h2>
+                    <div class="credits-display">
+                        AVAILABLE CREDITS: <span id="shop-credits-value" class="neon-text-orange">0</span> ⚡
+                    </div>
+                </div>
+
+                <div class="shop-grid">
+                    <!-- Shield Upgrade -->
+                    <div class="shop-item-card glass-panel" data-upgrade="shield">
+                        <div class="item-icon shield-icon">🛡️</div>
+                        <h3>Shield Integrity</h3>
+                        <p class="item-desc">Increases total shield capacity to absorb more collisions.</p>
+                        <div class="item-level-indicator">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="btn btn-shop btn-buy-upgrade" id="btn-upgrade-shield">
+                            UPGRADE <span class="cost">100 CR</span>
+                        </button>
+                    </div>
+
+                    <!-- Magnet Upgrade -->
+                    <div class="shop-item-card glass-panel" data-upgrade="magnet">
+                        <div class="item-icon magnet-icon">🧲</div>
+                        <h3>Gravity Attractor</h3>
+                        <p class="item-desc">Pulls matching polarity energy nodes from adjacent lanes.</p>
+                        <div class="item-level-indicator">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="btn btn-shop btn-buy-upgrade" id="btn-upgrade-magnet">
+                            UPGRADE <span class="cost">150 CR</span>
+                        </button>
+                    </div>
+
+                    <!-- Credit Multiplier Upgrade -->
+                    <div class="shop-item-card glass-panel" data-upgrade="multiplier">
+                        <div class="item-icon multiplier-icon">🪙</div>
+                        <h3>Credit Collector</h3>
+                        <p class="item-desc">Multiplier for credits earned per run based on score performance.</p>
+                        <div class="item-level-indicator">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="btn btn-shop btn-buy-upgrade" id="btn-upgrade-multiplier">
+                            UPGRADE <span class="cost">200 CR</span>
+                        </button>
+                    </div>
+
+                    <!-- Cosmetic Ship Customization -->
+                    <div class="shop-item-card glass-panel" data-upgrade="skin">
+                        <div class="item-icon skin-icon">🛸</div>
+                        <h3>Aero-Chassis</h3>
+                        <p class="item-desc">Unlock advanced neon light patterns and trails for your ship.</p>
+                        <div class="item-level-indicator">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="btn btn-shop btn-buy-upgrade" id="btn-upgrade-skin">
+                            UNLOCK SKIN <span class="cost">500 CR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shop-footer">
+                    <button id="btn-shop-back" class="btn btn-secondary">
+                        <span class="btn-inner">RETURN TO TERMINAL</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DIAGNOSTICS/SETTINGS SCREEN -->
+        <div id="screen-settings" class="overlay-screen">
+            <div class="glass-panel settings-container">
+                <h2>SYSTEM DIAGNOSTICS</h2>
+
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <label for="slider-music">SYNTH MUSIC VOLUME</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="slider-music" min="0" max="100" value="80">
+                            <span id="music-vol-val">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-item">
+                        <label for="slider-sfx">BEAT SFX VOLUME</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="slider-sfx" min="0" max="100" value="70">
+                            <span id="sfx-vol-val">70%</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-item">
+                        <label for="toggle-shake">SCREEN SHAKE RECOIL</label>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="toggle-shake" checked>
+                            <label class="toggle-switch" for="toggle-shake"></label>
+                        </div>
+                    </div>
+
+                    <div class="settings-item">
+                        <label for="select-difficulty">TEMPO ACCELERATION</label>
+                        <select id="select-difficulty" class="custom-select">
+                            <option value="easy">STEADY BEAT (EASY)</option>
+                            <option value="normal" selected>SYNTH ACCEL (NORMAL)</option>
+                            <option value="hard">HYPER WAVE (HARD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-footer">
+                    <button id="btn-reset-data" class="btn btn-danger">RESET SYSTEM MEMORY</button>
+                    <button id="btn-settings-back" class="btn btn-secondary">RETURN TO TERMINAL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. TUTORIAL SCREEN -->
+        <div id="screen-tutorial" class="overlay-screen">
+            <div class="tutorial-overlay-content glass-panel">
+                <h2 id="tutorial-title">NEON FLUX COMPLIANCE</h2>
+                <div class="tutorial-body">
+                    <div id="tutorial-step-visual" class="tutorial-visual-animation">
+                        <!-- Custom visual representation or animated prompts will show here -->
+                        <div class="tutorial-ship-model cyan"></div>
+                    </div>
+                    <p id="tutorial-text">
+                        Welcome, Rider. Prepare to synchronize with the neon resonance grid.
+                    </p>
+                </div>
+                <div class="tutorial-controls">
+                    <button id="btn-tutorial-prev" class="btn btn-secondary" disabled>PREVIOUS</button>
+                    <button id="btn-tutorial-next" class="btn btn-primary btn-glow-cyan">NEXT</button>
+                    <button id="btn-tutorial-skip" class="btn btn-secondary">SKIP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. GAME OVER SCREEN -->
+        <div id="screen-game-over" class="overlay-screen">
+            <div class="glass-panel game-over-container">
+                <h1 class="game-over-title neon-text-red">GRID CONNECTION LOST</h1>
+                <div class="game-over-subtitle">SHIELD FAILURE DETECTED // RETRIEVING DIAGNOSTICS</div>
+
+                <div class="game-over-stats">
+                    <div class="stat-row">
+                        <span>INTEGRATION SCORE:</span>
+                        <span id="go-score" class="neon-text-blue">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>MAX RESONANCE COMBO:</span>
+                        <span id="go-combo" class="neon-text-magenta">x0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>CREDITS HARVESTED:</span>
+                        <span id="go-credits" class="neon-text-orange">0</span>
+                    </div>
+                    <div class="stat-row new-record-row hidden" id="go-new-record">
+                        <span class="neon-text-gold">★ NEW SECTOR RECORD STABLISHED ★</span>
+                    </div>
+                </div>
+
+                <div class="game-over-actions">
+                    <button id="btn-go-retry" class="btn btn-primary btn-glow-cyan">
+                        <span class="btn-inner">RE-INITIALIZE CORES</span>
+                    </button>
+                    <button id="btn-go-shop" class="btn btn-secondary">
+                        <span class="btn-inner">UPGRADE SYSTEMS</span>
+                    </button>
+                    <button id="btn-go-menu" class="btn btn-secondary">
+                        <span class="btn-inner">ABORT TO TERMINAL</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Initiation Consent Overlay (Web Audio restriction) -->
+        <div id="audio-consent" class="audio-consent-overlay active">
+            <div class="consent-box glass-panel">
+                <h2>SYNTH AUDIO INTERFACE</h2>
+                <p>
+                    This application generates real-time audio waveforms, synthesizers, and SFX in your browser.
+                    Please enable audio synchronization to begin.
+                </p>
+                <button id="btn-enable-audio" class="btn btn-primary btn-glow-cyan">
+                    CONNECT AUDIO CORES
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
